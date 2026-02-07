@@ -1,0 +1,90 @@
+@model List<Language>
+@{
+    ViewData["Title"] = "Dil Yonetimi";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4><i class="fas fa-language me-2"></i>Dil Yonetimi</h4>
+    <a asp-action="Create" class="btn btn-primary">
+        <i class="fas fa-plus me-2"></i>Yeni Dil Ekle
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        @if (Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Sira</th>
+                            <th>Kod</th>
+                            <th>Ad</th>
+                            <th>Yerel Ad</th>
+                            <th>Varsayilan</th>
+                            <th>Durum</th>
+                            <th>Islemler</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var language in Model)
+                        {
+                            <tr>
+                                <td>@language.DisplayOrder</td>
+                                <td><strong>@language.Code.ToUpper()</strong></td>
+                                <td>@language.Name</td>
+                                <td>@language.NativeName</td>
+                                <td>
+                                    @if (language.IsDefault)
+                                    {
+                                        <span class="badge bg-primary"><i class="fas fa-star"></i> Varsayilan</span>
+                                    }
+                                    else
+                                    {
+                                        <form asp-action="SetDefault" asp-route-id="@language.Id" method="post" class="d-inline">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-sm btn-outline-primary">Varsayilan Yap</button>
+                                        </form>
+                                    }
+                                </td>
+                                <td>
+                                    @if (language.IsActive)
+                                    {
+                                        <span class="badge bg-success">Aktif</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">Pasif</span>
+                                    }
+                                </td>
+                                <td>
+                                    <a asp-action="Edit" asp-route-id="@language.Id" class="btn btn-sm btn-warning">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    @if (!language.IsDefault)
+                                    {
+                                        <form asp-action="Delete" asp-route-id="@language.Id" method="post" class="d-inline" onsubmit="return confirm('Bu dili silmek istediginizden emin misiniz?');">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-sm btn-danger">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="text-center text-muted py-5">
+                <i class="fas fa-language fa-3x mb-3"></i>
+                <p>Henuz dil eklenmemis.</p>
+                <a asp-action="Create" class="btn btn-primary">Ilk Dili Ekle</a>
+            </div>
+        }
+    </div>
+</div>

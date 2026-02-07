@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: KurumsalWebApp
+  labels:
+    app.kubernetes.io/name: KurumsalWebApp
+    app.kubernetes.io/version: "1.0.0"

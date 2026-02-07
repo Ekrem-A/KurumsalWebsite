@@ -1,0 +1,75 @@
+@model List<Slider>
+@{
+    ViewData["Title"] = "Slider Yonetimi";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4><i class="fas fa-images me-2"></i>Slider Yonetimi</h4>
+    <a asp-action="Create" class="btn btn-primary">
+        <i class="fas fa-plus me-2"></i>Yeni Slider Ekle
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        @if (Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Sira</th>
+                            <th>Resim</th>
+                            <th>Baslik</th>
+                            <th>Aciklama</th>
+                            <th>Durum</th>
+                            <th>Islemler</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var slider in Model)
+                        {
+                            <tr>
+                                <td>@slider.DisplayOrder</td>
+                                <td>
+                                    <img src="@slider.ImageUrl" alt="@slider.Title" style="width: 100px; height: 50px; object-fit: cover; border-radius: 5px;">
+                                </td>
+                                <td>@slider.Title</td>
+                                <td>@(slider.Description?.Length > 40 ? slider.Description.Substring(0, 40) + "..." : slider.Description)</td>
+                                <td>
+                                    @if (slider.IsActive)
+                                    {
+                                        <span class="badge bg-success">Aktif</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">Pasif</span>
+                                    }
+                                </td>
+                                <td>
+                                    <a asp-action="Edit" asp-route-id="@slider.Id" class="btn btn-sm btn-warning">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <form asp-action="Delete" asp-route-id="@slider.Id" method="post" class="d-inline" onsubmit="return confirm('Bu slideri silmek istediginizden emin misiniz?');">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-danger">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="text-center text-muted py-5">
+                <i class="fas fa-images fa-3x mb-3"></i>
+                <p>Henuz slider eklenmemis.</p>
+                <a asp-action="Create" class="btn btn-primary">Ilk Slideri Ekle</a>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,224 @@
+@model CartViewModel
+@{
+    ViewData["Title"] = "Sepetim";
+}
+
+<div class="container py-4">
+    <h2 class="mb-4"><i class="fas fa-shopping-cart me-2"></i>Sepetim</h2>
+    
+    @if (Model.Items.Any())
+    {
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>Urun</th>
+                                        <th class="text-center">Birim Fiyat</th>
+                                        <th class="text-center">Adet</th>
+                                        <th class="text-center">Toplam</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.Items)
+                                    {
+                                        <tr id="cart-item-@item.Id">
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <img src="@(item.ProductImageUrl ?? "/images/no-image.png")" 
+                                                         alt="@item.ProductName" 
+                                                         class="rounded me-3" 
+                                                         style="width: 80px; height: 80px; object-fit: contain;">
+                                                    <div>
+                                                        <a href="/urun/@item.ProductSlug" class="fw-bold text-decoration-none">
+                                                            @item.ProductName
+                                                        </a>
+                                                        @if (!item.IsInStock)
+                                                        {
+                                                            <div class="text-danger small">
+                                                                <i class="fas fa-exclamation-circle"></i> Stokta yok
+                                                            </div>
+                                                        }
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="text-center">
+                                                @item.UnitPrice.ToString("N2") TL
+                                            </td>
+                                            <td class="text-center">
+                                                <div class="input-group input-group-sm justify-content-center" style="max-width: 120px; margin: 0 auto;">
+                                                    <button class="btn btn-outline-secondary" onclick="updateCartItem(@item.Id, @(item.Quantity - 1))">-</button>
+                                                    <input type="text" class="form-control text-center" value="@item.Quantity" readonly>
+                                                    <button class="btn btn-outline-secondary" onclick="updateCartItem(@item.Id, @(item.Quantity + 1))">+</button>
+                                                </div>
+                                            </td>
+                                            <td class="text-center fw-bold" id="item-total-@item.Id">
+                                                @item.TotalPrice.ToString("N2") TL
+                                            </td>
+                                            <td class="text-end">
+                                                <button class="btn btn-sm btn-outline-danger" onclick="removeFromCart(@item.Id)">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white">
+                        <div class="d-flex justify-content-between">
+                            <a href="/Products" class="btn btn-outline-primary">
+                                <i class="fas fa-arrow-left me-2"></i>Alisverise Devam Et
+                            </a>
+                            <button class="btn btn-outline-danger" onclick="clearCart()">
+                                <i class="fas fa-trash me-2"></i>Sepeti Temizle
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <!-- Free Shipping Progress -->
+                @if (!Model.FreeShipping)
+                {
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <div class="text-center mb-2">
+                                <i class="fas fa-truck text-primary"></i>
+                                <span class="ms-2">Ucretsiz kargoya <strong>@((Model.FreeShippingThreshold - Model.SubTotal).ToString("N2")) TL</strong> kaldi!</span>
+                            </div>
+                            <div class="progress" style="height: 8px;">
+                                <div class="progress-bar bg-primary" style="width: @((Model.SubTotal / Model.FreeShippingThreshold * 100))%"></div>
+                            </div>
+                        </div>
+                    </div>
+                }
+                
+                <!-- Order Summary -->
+                <div class="card">
+                    <div class="card-header">
+                        <strong>Siparis Ozeti</strong>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Ara Toplam:</span>
+                            <span id="cart-subtotal">@Model.SubTotal.ToString("N2") TL</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Kargo:</span>
+                            @if (Model.FreeShipping)
+                            {
+                                <span class="text-success">Ucretsiz</span>
+                            }
+                            else
+                            {
+                                <span>@Model.ShippingCost.ToString("N2") TL</span>
+                            }
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between mb-3">
+                            <strong>Toplam:</strong>
+                            <strong class="h5" style="color: var(--primary-color);" id="cart-total">@Model.TotalAmount.ToString("N2") TL</strong>
+                        </div>
+                        
+                        <!-- Coupon -->
+                        <div class="input-group mb-3">
+                            <input type="text" class="form-control" placeholder="Kupon Kodu">
+                            <button class="btn btn-outline-secondary">Uygula</button>
+                        </div>
+                        
+                        <a href="/Checkout" class="btn btn-danger btn-lg w-100">
+                            <i class="fas fa-lock me-2"></i>Odemeye Gec
+                        </a>
+                        
+                        <div class="text-center mt-3">
+                            <small class="text-muted">
+                                <i class="fas fa-shield-alt me-1"></i>Guvenli odeme ile alisveris
+                            </small>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Payment Methods -->
+                <div class="card mt-3">
+                    <div class="card-body text-center">
+                        <p class="small text-muted mb-2">Kabul Edilen Odeme Yontemleri</p>
+                        <i class="fab fa-cc-visa fa-2x text-muted mx-1"></i>
+                        <i class="fab fa-cc-mastercard fa-2x text-muted mx-1"></i>
+                        <i class="fab fa-cc-amex fa-2x text-muted mx-1"></i>
+                        <i class="fas fa-money-bill-wave fa-2x text-muted mx-1"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-5">
+            <i class="fas fa-shopping-cart fa-5x text-muted mb-4"></i>
+            <h3>Sepetiniz Bos</h3>
+            <p class="text-muted mb-4">Sepetinizde henuz urun bulunmuyor.</p>
+            <a href="/Products" class="btn btn-primary btn-lg">
+                <i class="fas fa-shopping-bag me-2"></i>Alisverise Basla
+            </a>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        function updateCartItem(itemId, quantity) {
+            fetch('/Cart/UpdateQuantity', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: 'itemId=' + itemId + '&quantity=' + quantity
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    location.reload();
+                }
+            });
+        }
+        
+        function removeFromCart(itemId) {
+            if (confirm('Bu urunu sepetten kaldirmak istiyor musunuz?')) {
+                fetch('/Cart/Remove', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: 'itemId=' + itemId
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        location.reload();
+                    }
+                });
+            }
+        }
+        
+        function clearCart() {
+            if (confirm('Sepetinizdeki tum urunleri kaldirmak istiyor musunuz?')) {
+                fetch('/Cart/Clear', {
+                    method: 'POST'
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        location.reload();
+                    }
+                });
+            }
+        }
+    </script>
+}

@@ -1,0 +1,46 @@
+@model AboutUs
+@{
+    ViewData["Title"] = "Hakkimizda";
+}
+
+<div class="card">
+    <div class="card-header">
+        <i class="fas fa-info-circle me-2"></i>Hakkimizda Bilgileri
+    </div>
+    <div class="card-body">
+        <form asp-action="About" method="post">
+            <input type="hidden" asp-for="Id" />
+            <div class="mb-3">
+                <label asp-for="Title" class="form-label">Baslik</label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Content" class="form-label">Icerik</label>
+                <textarea asp-for="Content" class="form-control" rows="5"></textarea>
+                <span asp-validation-for="Content" class="text-danger"></span>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="Mission" class="form-label">Misyon (Opsiyonel)</label>
+                        <textarea asp-for="Mission" class="form-control" rows="3"></textarea>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="Vision" class="form-label">Vizyon (Opsiyonel)</label>
+                        <textarea asp-for="Vision" class="form-control" rows="3"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label asp-for="ImageUrl" class="form-label">Resim URL (Opsiyonel)</label>
+                <input asp-for="ImageUrl" class="form-control" />
+            </div>
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-save me-2"></i>Kaydet
+            </button>
+        </form>
+    </div>
+</div>

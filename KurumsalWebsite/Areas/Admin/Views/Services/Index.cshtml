@@ -1,0 +1,73 @@
+@model List<Service>
+@{
+    ViewData["Title"] = "Hizmetler";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4><i class="fas fa-briefcase me-2"></i>Hizmet Yonetimi</h4>
+    <a asp-action="Create" class="btn btn-primary">
+        <i class="fas fa-plus me-2"></i>Yeni Hizmet Ekle
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        @if (Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Sira</th>
+                            <th>Ikon</th>
+                            <th>Baslik</th>
+                            <th>Aciklama</th>
+                            <th>Durum</th>
+                            <th>Islemler</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var service in Model)
+                        {
+                            <tr>
+                                <td>@service.DisplayOrder</td>
+                                <td><i class="fas @service.Icon fa-lg"></i></td>
+                                <td>@service.Title</td>
+                                <td>@(service.Description.Length > 50 ? service.Description.Substring(0, 50) + "..." : service.Description)</td>
+                                <td>
+                                    @if (service.IsActive)
+                                    {
+                                        <span class="badge bg-success">Aktif</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">Pasif</span>
+                                    }
+                                </td>
+                                <td>
+                                    <a asp-action="Edit" asp-route-id="@service.Id" class="btn btn-sm btn-warning">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <form asp-action="Delete" asp-route-id="@service.Id" method="post" class="d-inline" onsubmit="return confirm('Bu hizmeti silmek istediginizden emin misiniz?');">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-danger">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="text-center text-muted py-5">
+                <i class="fas fa-briefcase fa-3x mb-3"></i>
+                <p>Henuz hizmet eklenmemis.</p>
+                <a asp-action="Create" class="btn btn-primary">Ilk Hizmeti Ekle</a>
+            </div>
+        }
+    </div>
+</div>

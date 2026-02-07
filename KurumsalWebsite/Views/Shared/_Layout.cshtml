@@ -1,0 +1,540 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - TechParts</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link href="~/css/site.css" rel="stylesheet" asp-append-version="true" />
+    <style>
+        :root {
+            --primary-color: #e63946;
+            --secondary-color: #1d3557;
+            --accent-color: #457b9d;
+            --light-color: #f1faee;
+            --dark-color: #1d3557;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+        }
+        
+        /* Top Bar */
+        .top-bar {
+            background-color: var(--secondary-color);
+            color: #fff;
+            padding: 8px 0;
+            font-size: 0.85rem;
+        }
+        
+        .top-bar a {
+            color: #fff;
+            text-decoration: none;
+        }
+        
+        .top-bar a:hover {
+            color: var(--primary-color);
+        }
+        
+        /* Header */
+        .main-header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 1.75rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--primary-color);
+        }
+        
+        .search-box {
+            position: relative;
+            max-width: 500px;
+        }
+        
+        .search-box input {
+            border-radius: 25px;
+            padding: 10px 50px 10px 20px;
+            border: 2px solid #eee;
+        }
+        
+        .search-box input:focus {
+            border-color: var(--primary-color);
+            box-shadow: none;
+        }
+        
+        .search-box button {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: var(--primary-color);
+            color: #fff;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+        }
+        
+        .header-icons a {
+            color: var(--secondary-color);
+            font-size: 1.25rem;
+            margin-left: 20px;
+            position: relative;
+        }
+        
+        .header-icons a:hover {
+            color: var(--primary-color);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--primary-color);
+            color: #fff;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Category Nav */
+        .category-nav {
+            background: var(--secondary-color);
+        }
+        
+        .category-nav .nav-link {
+            color: #fff !important;
+            padding: 12px 20px;
+            font-weight: 500;
+        }
+        
+        .category-nav .nav-link:hover {
+            background: rgba(255,255,255,0.1);
+            color: var(--primary-color) !important;
+        }
+        
+        .category-nav .nav-link i {
+            margin-right: 8px;
+        }
+        
+        /* Product Card */
+        .product-card {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            height: 100%;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+        
+        .product-card .product-image {
+            position: relative;
+            overflow: hidden;
+            height: 200px;
+        }
+        
+        .product-card .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 15px;
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+        
+        .product-card .badge-discount {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--primary-color);
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+        }
+        
+        .product-card .badge-new {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #28a745;
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+        }
+        
+        .product-card .product-info {
+            padding: 15px;
+        }
+        
+        .product-card .brand {
+            color: var(--accent-color);
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+        }
+        
+        .product-card .title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+            height: 45px;
+            overflow: hidden;
+        }
+        
+        .product-card .title a {
+            color: inherit;
+            text-decoration: none;
+        }
+        
+        .product-card .title a:hover {
+            color: var(--primary-color);
+        }
+        
+        .product-card .price {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .product-card .old-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 0.9rem;
+            margin-left: 5px;
+        }
+        
+        .product-card .btn-add-cart {
+            background: var(--secondary-color);
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            padding: 8px 15px;
+            width: 100%;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+        
+        .product-card .btn-add-cart:hover {
+            background: var(--primary-color);
+        }
+        
+        /* Category Card */
+        .category-card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+        
+        .category-card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .category-card h5 {
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+        }
+        
+        .category-card .product-count {
+            color: #999;
+            font-size: 0.85rem;
+        }
+        
+        /* Section Title */
+        .section-title {
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .section-title h2 {
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--primary-color);
+        }
+        
+        /* Brand Slider */
+        .brand-slider {
+            background: #fff;
+            padding: 30px 0;
+        }
+        
+        .brand-slider img {
+            max-height: 50px;
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: all 0.3s;
+        }
+        
+        .brand-slider img:hover {
+            filter: grayscale(0);
+            opacity: 1;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--secondary-color);
+            color: #fff;
+            padding: 60px 0 30px;
+        }
+        
+        footer h5 {
+            color: #fff;
+            margin-bottom: 20px;
+        }
+        
+        footer a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+        }
+        
+        footer a:hover {
+            color: var(--primary-color);
+        }
+        
+        footer .social-icons a {
+            font-size: 1.5rem;
+            margin-right: 15px;
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            margin-top: 40px;
+        }
+        
+        /* Out of Stock */
+        .out-of-stock {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <span><i class="fas fa-phone me-2"></i>+90 212 555 44 33</span>
+                    <span class="ms-4"><i class="fas fa-envelope me-2"></i>info@techparts.com.tr</span>
+                </div>
+                <div class="col-md-6 text-end">
+                    @if (ViewBag.Languages != null)
+                    {
+                        @foreach (var lang in (List<KurumsalWebsite.Models.Language>)ViewBag.Languages)
+                        {
+                            <a href="@Url.Action("SetLanguage", "Home", new { lang = lang.Code, returnUrl = Context.Request.Path })" 
+                               class="@(ViewBag.CurrentLanguage == lang.Code ? "fw-bold" : "")">
+                                @lang.Code.ToUpper()
+                            </a>
+                            <span class="mx-1">|</span>
+                        }
+                    }
+                    <a href="/Admin/Account/Login"><i class="fas fa-user me-1"></i>Giris</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-3">
+                    <a href="/" class="logo">Tech<span>Parts</span></a>
+                </div>
+                <div class="col-md-6">
+                    <form class="search-box" action="/Products" method="get">
+                        <input type="text" name="search" class="form-control" placeholder="Urun ara... (ornek: RTX 4090, Ryzen 9)" />
+                        <button type="submit"><i class="fas fa-search"></i></button>
+                    </form>
+                </div>
+                <div class="col-md-3 text-end header-icons">
+                    <a href="#" title="Favoriler"><i class="far fa-heart"></i></a>
+                    <a href="#" title="Karsilastir"><i class="fas fa-balance-scale"></i></a>
+                    <a href="/Cart" title="Sepet">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Category Navigation -->
+    <nav class="category-nav">
+        <div class="container">
+            <ul class="nav">
+                <li class="nav-item">
+                    <a class="nav-link" href="/Products?category=1"><i class="fas fa-tv"></i>Ekran Kartlari</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Products?category=2"><i class="fas fa-microchip"></i>Islemciler</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Products?category=3"><i class="fas fa-server"></i>Anakartlar</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Products?category=4"><i class="fas fa-memory"></i>RAM</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Products?category=5"><i class="fas fa-hdd"></i>SSD & HDD</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Products?category=6"><i class="fas fa-bolt"></i>Guc Kaynaklari</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Products?category=7"><i class="fas fa-desktop"></i>Kasalar</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Products?category=8"><i class="fas fa-fan"></i>Sogutma</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>TechParts</h5>
+                    <p class="text-white-50">Turkiye'nin en guvenilir bilgisayar bilesenleri tedarikçisi. 2010'dan beri teknoloji tutkunlarina hizmet veriyoruz.</p>
+                    <div class="social-icons mt-3">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <h5>Kategoriler</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="/Products?category=1">Ekran Kartlari</a></li>
+                        <li><a href="/Products?category=2">Islemciler</a></li>
+                        <li><a href="/Products?category=3">Anakartlar</a></li>
+                        <li><a href="/Products?category=4">RAM</a></li>
+                        <li><a href="/Products?category=5">Depolama</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2">
+                    <h5>Kurumsal</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="/Home/About">Hakkimizda</a></li>
+                        <li><a href="/Home/Contact">Iletisim</a></li>
+                        <li><a href="#">Kariyer</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2">
+                    <h5>Yardim</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Siparis Takibi</a></li>
+                        <li><a href="#">Iade Politikasi</a></li>
+                        <li><a href="#">Garanti</a></li>
+                        <li><a href="#">SSS</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2">
+                    <h5>Iletisim</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-map-marker-alt me-2"></i>Istanbul, Turkiye</li>
+                        <li><i class="fas fa-phone me-2"></i>+90 212 555 44 33</li>
+                        <li><i class="fas fa-envelope me-2"></i>info@techparts.com.tr</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom text-center">
+                <p class="mb-0 text-white-50">(c) 2024 TechParts. Tum haklari saklidir.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Add to cart function
+        function addToCart(productId) {
+            fetch('/Cart/Add', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: 'productId=' + productId + '&quantity=1'
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    document.getElementById('cartCount').textContent = data.cartCount;
+                    alert(data.message);
+                } else {
+                    alert(data.message);
+                }
+            });
+        }
+
+        // Load cart count on page load
+        fetch('/Cart/GetCartCount')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('cartCount').textContent = data.count;
+            });
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

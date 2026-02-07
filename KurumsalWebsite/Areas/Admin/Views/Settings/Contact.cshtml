@@ -1,0 +1,79 @@
+@model Contact
+@{
+    ViewData["Title"] = "Iletisim Bilgileri";
+}
+
+<div class="card">
+    <div class="card-header">
+        <i class="fas fa-phone me-2"></i>Iletisim Bilgileri
+    </div>
+    <div class="card-body">
+        <form asp-action="Contact" method="post">
+            <input type="hidden" asp-for="Id" />
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="Address" class="form-label">Adres</label>
+                        <textarea asp-for="Address" class="form-control" rows="2"></textarea>
+                        <span asp-validation-for="Address" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="Phone" class="form-label">Telefon</label>
+                        <input asp-for="Phone" class="form-control" />
+                        <span asp-validation-for="Phone" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label">E-posta (Opsiyonel)</label>
+                        <input asp-for="Email" type="email" class="form-control" />
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="WorkingHours" class="form-label">Calisma Saatleri (Opsiyonel)</label>
+                        <input asp-for="WorkingHours" class="form-control" placeholder="Pazartesi - Cuma: 09:00 - 18:00" />
+                    </div>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label asp-for="GoogleMapsEmbed" class="form-label">Google Maps Embed Kodu (Opsiyonel)</label>
+                <textarea asp-for="GoogleMapsEmbed" class="form-control" rows="3" placeholder="<iframe src='...'></iframe>"></textarea>
+            </div>
+            <h5 class="mt-4 mb-3">Sosyal Medya</h5>
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="mb-3">
+                        <label asp-for="Facebook" class="form-label"><i class="fab fa-facebook me-1"></i>Facebook</label>
+                        <input asp-for="Facebook" class="form-control" />
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="mb-3">
+                        <label asp-for="Twitter" class="form-label"><i class="fab fa-twitter me-1"></i>Twitter</label>
+                        <input asp-for="Twitter" class="form-control" />
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="mb-3">
+                        <label asp-for="Instagram" class="form-label"><i class="fab fa-instagram me-1"></i>Instagram</label>
+                        <input asp-for="Instagram" class="form-control" />
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="mb-3">
+                        <label asp-for="LinkedIn" class="form-label"><i class="fab fa-linkedin me-1"></i>LinkedIn</label>
+                        <input asp-for="LinkedIn" class="form-control" />
+                    </div>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-save me-2"></i>Kaydet
+            </button>
+        </form>
+    </div>
+</div>

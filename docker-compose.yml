@@ -1,0 +1,45 @@
+services:
+  kurumsalwebsite:
+    image: ${DOCKER_REGISTRY-}kurumsalwebsite
+    build:
+      context: .
+      dockerfile: KurumsalWebsite/Dockerfile
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://+:8080
+      - ConnectionStrings__DefaultConnection=Server=sqlserver,1433;Database=KurumsalWebsiteDb;User Id=sa;Password=Ekoo.Pass3003!;TrustServerCertificate=True;
+    ports:
+      - "5000:8080"
+    networks:
+      - backend-network
+      
+  # SQL Server Database (12-Factor: Destek Servisleri)
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: KurumsalWebApp-SQLServer
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=Ekoo.Pass3003!
+      - MSSQL_PID=Developer
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+    healthcheck:
+      test: /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "Ekoo.Pass3003!" -C -Q "SELECT 1" || exit 1
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+    networks:
+      - backend-network
+
+networks:
+  backend-network:
+    driver: bridge
+
+volumes:
+  sqlserver_data:
